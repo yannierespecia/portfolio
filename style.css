@@ -3,19 +3,19 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --bg:            #06100a;
-  --bg-2:          #0c1f12;
-  --green-deep:    #0d3c1e;
-  --green-mid:     #175e2e;
-  --green-bright:  #22943f;
-  --green-vivid:   #2dc653;
+  --bg:            #023121;
+  --bg-2:          #063d2a;
+  --green-deep:    #0a4d35;
+  --green-mid:     #0f6642;
+  --green-bright:  #1a8f58;
+  --green-vivid:   #25c072;
   --gold:          #c48a00;
   --gold-lt:       #eab308;
   --gold-dim:      rgba(234,179,8,0.12);
   --gold-border:   rgba(234,179,8,0.22);
   --glass:         rgba(255,255,255,0.03);
   --glass-2:       rgba(255,255,255,0.055);
-  --glass-green:   rgba(13,60,30,0.45);
+  --glass-green:   rgba(2,49,33,0.55);
   --border:        rgba(255,255,255,0.07);
   --border-2:      rgba(255,255,255,0.13);
   --text-1:        rgba(255,255,255,0.96);
@@ -204,6 +204,8 @@ body::before {
   text-decoration: none;
 }
 .btn-ghost:hover { background: var(--glass-2); color: var(--text-1); border-color: var(--border-2); }
+.btn-cv { border-color: var(--gold-border); color: var(--gold-lt); }
+.btn-cv:hover { background: var(--gold-dim); border-color: var(--gold); color: var(--gold-lt); }
 
 /* ── STAT BAR ───────────────────────── */
 .stat-bar {
@@ -552,48 +554,62 @@ body::before {
 }
 
 /* ── CERTIFICATES ───────────────────── */
-.cert-list { display: flex; flex-direction: column; gap: 1px; border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; background: var(--border); }
-.cert-item {
+.cert-grid {
   display: grid;
-  grid-template-columns: 200px 1fr;
-  background: var(--bg);
-  transition: background .2s;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
 }
-.cert-item:hover { background: var(--glass-green); }
-.cert-thumb {
-  position: relative;
+.cert-card {
+  background: var(--glass-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
   overflow: hidden;
-  background: var(--bg-2);
-  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s, transform 0.2s;
 }
-.cert-thumb img {
-  width: 100%; height: 100%;
+.cert-card:hover {
+  border-color: var(--gold-border);
+  transform: translateY(-4px);
+  background: var(--glass-green);
+}
+.cert-card-img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: var(--glass);
+  display: flex;
+  gap: 2px;
+}
+.cert-card-img img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  opacity: 0.65;
-  transition: opacity .25s;
+  object-position: center top;
+  display: block;
+  transition: opacity 0.2s;
   cursor: zoom-in;
 }
-.cert-item:hover .cert-thumb img { opacity: 0.85; }
-.cert-thumb.pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1px;
-  background: var(--border);
+.cert-card-img.pair img { width: 50%; }
+.cert-card:hover .cert-card-img img { opacity: 0.85; }
+.cert-card-info {
+  padding: 1.25rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
 }
-.cert-thumb.pair img { height: 100%; aspect-ratio: auto; }
-.cert-info { padding: 1.5rem 1.75rem; display: flex; flex-direction: column; justify-content: center; }
-.cert-info h3 {
+.cert-card-info h3 {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--text-1);
   line-height: 1.3;
-  margin-bottom: 0.5rem;
 }
-.cert-info p {
-  font-size: 0.84rem;
-  color: var(--text-2);
-  line-height: 1.75;
+.cert-card-info p {
+  font-size: 0.85rem;
+  color: var(--text-3);
+  line-height: 1.6;
 }
 
 /* ── AWARDS ─────────────────────────── */
@@ -887,8 +903,7 @@ a.contact-detail-value:hover { color: var(--gold-lt); }
   .award-photos.trio img:first-child { grid-column: span 2; height: 160px; }
   .award-photos.award-photos-pair { display: grid !important; grid-template-columns: 1fr 1fr; width: 100%; flex-direction: unset; }
   .award-photos.award-photos-pair img { width: 100%; height: 140px; }
-  .cert-item { grid-template-columns: 1fr; }
-  .cert-thumb { min-height: 160px; border-right: none; border-bottom: 1px solid var(--border); }
+  .cert-grid { grid-template-columns: 1fr; }
   .skills-grid { grid-template-columns: 1fr; }
   .stat-bar-inner { grid-template-columns: repeat(2,1fr); }
   .stat-item:nth-child(2) { border-right: none; }
